@@ -17,7 +17,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from PublicDataReader import SmallShop
 
-from database import Base, SessionLocal, engine
+from database import Base, SessionLocal, schema_engine
 from models import MarketSnapshot, MarketStore
 
 load_dotenv()
@@ -75,7 +75,7 @@ def fetch_stores_by_scls_codes(api, div_id, code, scls_codes, page_size=1000):
 
 
 def save_snapshot(df: pd.DataFrame):
-    Base.metadata.create_all(bind=engine)
+    Base.metadata.create_all(bind=schema_engine)
     db = SessionLocal()
     try:
         snapshot_month = datetime.now().strftime("%Y-%m")

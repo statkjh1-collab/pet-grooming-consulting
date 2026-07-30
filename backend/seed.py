@@ -5,7 +5,7 @@
 
 from datetime import date
 
-from database import Base, SessionLocal, engine
+from database import Base, SessionLocal, schema_engine
 from models import (
     POI,
     ChecklistGroup,
@@ -477,7 +477,7 @@ def seed_eligibility_checks(db):
 
 
 def seed():
-    Base.metadata.create_all(bind=engine)
+    Base.metadata.create_all(bind=schema_engine)
     db = SessionLocal()
     try:
         seed_checklist(db)
