@@ -6,7 +6,16 @@
 from datetime import date
 
 from database import Base, SessionLocal, engine
-from models import POI, ChecklistGroup, ChecklistItem, Property, Stage
+from models import (
+    POI,
+    ChecklistGroup,
+    ChecklistItem,
+    EligibilityCheck,
+    ProgramSchedule,
+    Property,
+    Stage,
+    SupportProgram,
+)
 
 STAGE1_GROUPS = [
     {
@@ -281,6 +290,109 @@ POIS = [
 ]
 
 
+SUPPORT_PROGRAMS = [
+    {
+        "name": "예비창업패키지",
+        "agency": "중소벤처기업부 / 창업진흥원",
+        "type": "서류심사형",
+        "status": "관심",
+        "eligibility": "공고일 기준 신청자 명의 사업자등록 없는 예비창업자. 혁신적 기술·사업모델(BM) 요구.",
+        "is_eligible": "해당",
+        "selection_size": "2026년 일반분야 약 110명 (전년 대비 대폭 축소, 예산 80% 삭감)",
+        "initial_support": "1단계 사업화준비자금 2,000만원",
+        "max_support": "평균 4천만원, 중간평가 통과 시 최대 1억원 (자기부담 없음)",
+        "evaluation": (
+            "요건검토→서류평가→인큐베이팅→발표평가. 단계별 70점 미만 탈락. "
+            "2단계 차등지원(중간평가로 약 50% 추가지원)."
+        ),
+        "region_note": "지역 쿼터 별도 명시 없음(주관기관 권역 선택)",
+        "apply_url": "https://www.k-startup.go.kr",
+        "fit_score": 3,
+        "fit_reason": (
+            "PSST 사업계획서·MVP·상권분석이 그대로 활용됨. 단, 경쟁률 매우 높고(2026 약 49:1) "
+            "선발규모 축소. 서류·발표 정통형."
+        ),
+        "memo": "2026년 접수 3/6~3/24 마감. 2027년 공고(2~3월 예상) 대기. 규모 축소 추세 유의.",
+        "schedules": [
+            {
+                "phase": "2026 접수(참고)",
+                "start_date": date(2026, 3, 6),
+                "end_date": date(2026, 3, 24),
+                "is_estimated": False,
+                "note": "2026년 실제 일정(마감됨)",
+                "alert": False,
+            },
+            {
+                "phase": "2027 공고(예상)",
+                "start_date": date(2027, 2, 1),
+                "end_date": date(2027, 3, 31),
+                "is_estimated": True,
+                "note": "매년 2~3월 공고 패턴 기반 추정",
+                "alert": True,
+            },
+        ],
+    },
+    {
+        "name": "모두의 창업 프로젝트",
+        "agency": "중소벤처기업부",
+        "type": "오디션형",
+        "status": "지원예정",
+        "eligibility": "공고일 기준 본인 명의 사업자등록 없는 예비창업자(또는 이종창업자). 아이디어만으로 도전 가능, 진입장벽 없음.",
+        "is_eligible": "해당",
+        "selection_size": "총 5,000명 (일반/기술트랙 4,000명 + 로컬트랙 1,000명)",
+        "initial_support": (
+            "아이디어 심사 통과: 창업활동자금 200만원 + 범용AI솔루션 지원(월 최대 100만원, 2개월) + 1:1 책임멘토링"
+        ),
+        "max_support": (
+            "라운드별 시제품비(라운드당 최대 1천만원) → 권역오디션 시 차년도 사업화자금 최대 1억원 "
+            "→ 우승 시 그 이상(+글로벌 패키지)"
+        ),
+        "evaluation": (
+            "(일반/기술) 아이디어심사→1R 지역예선(관찰식)→2R 지역오디션→3R 권역오디션→4R 전국오디션. "
+            "(로컬) 아이디어심사→권역오디션→전국예선→전국오디션. 첫 관문은 도전신청서만(별도 제출서류 없음)."
+        ),
+        "region_note": (
+            "일반/기술트랙 수도권 30%(1,200명)·비수도권 70%(2,800명). 로컬트랙 수도권 10%(100명)·비수도권 90%. "
+            "서울(강서구)은 수도권 그룹 → 일반/기술트랙이 현실적, 로컬트랙은 수도권 쿼터 매우 좁음."
+        ),
+        "apply_url": "https://www.modoo.or.kr",
+        "fit_score": 5,
+        "fit_reason": (
+            "문이 넓고(5,000명) 첫 관문 가벼움(신청서만). AI솔루션 지원이 'AI 온보딩 플랫폼' 컨셉과 정확히 일치. "
+            "실물 MVP·부부 스토리가 오디션에서 강점. 단, 수도권이라 지역가점 없고 오디션 발표 부담·연중 시간 소요."
+        ),
+        "memo": (
+            "2026년 3/26 공고, 5/15 접수 마감(첫 해, 신청 폭주). 트랙 선택 후 1개 아이디어만 신청. "
+            "예비창업자는 협약 종료 2개월 전까지 사업자등록하면 됨(신청 시엔 미등록 유지). 2027년 방식 변동 가능."
+        ),
+        "schedules": [
+            {
+                "phase": "2026 접수(참고)",
+                "start_date": date(2026, 3, 26),
+                "end_date": date(2026, 5, 15),
+                "is_estimated": False,
+                "note": "2026년 첫 해 실제 일정",
+                "alert": False,
+            },
+            {
+                "phase": "2027 공고(예상)",
+                "start_date": date(2027, 3, 1),
+                "end_date": date(2027, 5, 15),
+                "is_estimated": True,
+                "note": "2026년 패턴 기반 추정, 첫 해라 변동 가능성 큼",
+                "alert": True,
+            },
+        ],
+    },
+]
+
+ELIGIBILITY_CHECKS = [
+    "사업자등록 없음 (예비창업자 자격 유지)",
+    "프리랜서 소득이 사업자등록에 해당하는지 확인",
+    "타 창업지원사업 중복수혜 제한 확인",
+]
+
+
 def seed_checklist(db):
     if db.query(Stage).count() > 0:
         print("체크리스트 시드 데이터가 이미 있습니다. 건너뜁니다.")
@@ -337,6 +449,33 @@ def seed_pois(db):
     print("주변 시설 시드 데이터 생성 완료.")
 
 
+def seed_support_programs(db):
+    if db.query(SupportProgram).count() > 0:
+        print("지원사업 시드 데이터가 이미 있습니다. 건너뜁니다.")
+        return
+
+    for program_data in SUPPORT_PROGRAMS:
+        schedules = program_data.pop("schedules")
+        program = SupportProgram(**program_data)
+        db.add(program)
+        db.flush()
+        for sched_data in schedules:
+            db.add(ProgramSchedule(program_id=program.id, **sched_data))
+
+    print("지원사업 시드 데이터 생성 완료.")
+
+
+def seed_eligibility_checks(db):
+    if db.query(EligibilityCheck).count() > 0:
+        print("공통 자격 체크 시드 데이터가 이미 있습니다. 건너뜁니다.")
+        return
+
+    for order, label in enumerate(ELIGIBILITY_CHECKS):
+        db.add(EligibilityCheck(label=label, order=order))
+
+    print("공통 자격 체크 시드 데이터 생성 완료.")
+
+
 def seed():
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
@@ -344,6 +483,8 @@ def seed():
         seed_checklist(db)
         seed_properties(db)
         seed_pois(db)
+        seed_support_programs(db)
+        seed_eligibility_checks(db)
         db.commit()
     finally:
         db.close()

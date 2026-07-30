@@ -103,3 +103,59 @@ export function updateEvidence(id, payload) {
 export function deleteEvidence(id) {
   return request(`/evidence/${id}`, { method: 'DELETE' })
 }
+
+export function fetchSupportPrograms(status) {
+  const qs = status ? `?status=${encodeURIComponent(status)}` : ''
+  return request(`/support-programs${qs}`)
+}
+
+export function fetchSupportProgram(id) {
+  return request(`/support-programs/${id}`)
+}
+
+export function createSupportProgram(payload) {
+  return request('/support-programs', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function updateSupportProgram(id, payload) {
+  return request(`/support-programs/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function deleteSupportProgram(id) {
+  return request(`/support-programs/${id}`, { method: 'DELETE' })
+}
+
+export function addProgramSchedule(programId, payload) {
+  return request(`/support-programs/${programId}/schedules`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function updateProgramSchedule(scheduleId, payload) {
+  return request(`/support-programs/schedules/${scheduleId}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function deleteProgramSchedule(scheduleId) {
+  return request(`/support-programs/schedules/${scheduleId}`, { method: 'DELETE' })
+}
+
+export function fetchEligibilityChecks() {
+  return request('/eligibility-checks')
+}
+
+export function updateEligibilityCheck(id, payload) {
+  return request(`/eligibility-checks/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  })
+}

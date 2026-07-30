@@ -150,3 +150,54 @@ class Evidence(Base):
     date: Mapped[date] = mapped_column(Date, default=date.today)
     attachment: Mapped[str] = mapped_column(String(500), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+
+
+class SupportProgram(Base):
+    __tablename__ = "support_programs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(200))
+    agency: Mapped[str] = mapped_column(String(200), default="")
+    type: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(20), default="관심")
+    eligibility: Mapped[str] = mapped_column(Text, default="")
+    is_eligible: Mapped[str] = mapped_column(String(10), default="확인필요")
+    selection_size: Mapped[str] = mapped_column(String(200), default="")
+    initial_support: Mapped[str] = mapped_column(Text, default="")
+    max_support: Mapped[str] = mapped_column(Text, default="")
+    evaluation: Mapped[str] = mapped_column(Text, default="")
+    region_note: Mapped[str] = mapped_column(String(300), default="")
+    apply_url: Mapped[str] = mapped_column(String(500), default="")
+    fit_score: Mapped[int] = mapped_column(Integer, default=3)
+    fit_reason: Mapped[str] = mapped_column(Text, default="")
+    memo: Mapped[str] = mapped_column(Text, default="")
+
+    schedules: Mapped[list["ProgramSchedule"]] = relationship(
+        back_populates="program", cascade="all, delete-orphan", order_by="ProgramSchedule.start_date"
+    )
+
+
+class ProgramSchedule(Base):
+    __tablename__ = "program_schedules"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    program_id: Mapped[int] = mapped_column(ForeignKey("support_programs.id"))
+    phase: Mapped[str] = mapped_column(String(100))
+    start_date: Mapped[date] = mapped_column(Date)
+    end_date: Mapped[date] = mapped_column(Date)
+    is_estimated: Mapped[bool] = mapped_column(Boolean, default=False)
+    note: Mapped[str] = mapped_column(String(300), default="")
+    alert: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    program: Mapped["SupportProgram"] = relationship(back_populates="schedules")
+
+
+class EligibilityCheck(Base):
+    __tablename__ = "eligibility_checks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    label: Mapped[str] = mapped_column(String(300))
+    checked: Mapped[bool] = mapped_column(Boolean, default=False)
+    checked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+    order: Mapped[int] = mapped_column(Integer, default=0)

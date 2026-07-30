@@ -10,6 +10,9 @@ POIType = Literal[
 ]
 POIRelation = Literal["경쟁", "제휴후보", "응급대응", "수요파이프라인"]
 EvidenceType = Literal["고객이력", "앱사용후기", "컨설팅후기", "스튜디오수요", "시장데이터", "기타"]
+ProgramType = Literal["서류심사형", "오디션형", "기타"]
+ProgramStatus = Literal["관심", "지원예정", "지원함", "제외"]
+EligibilityStatus = Literal["해당", "비해당", "확인필요"]
 
 
 class ItemRead(BaseModel):
@@ -257,3 +260,95 @@ class EvidenceRead(EvidenceBase):
 
     id: int
     created_at: datetime
+
+
+class ScheduleBase(BaseModel):
+    phase: str
+    start_date: _date
+    end_date: _date
+    is_estimated: bool = False
+    note: str = ""
+    alert: bool = False
+
+
+class ScheduleCreate(ScheduleBase):
+    pass
+
+
+class ScheduleUpdate(BaseModel):
+    phase: str | None = None
+    start_date: _date | None = None
+    end_date: _date | None = None
+    is_estimated: bool | None = None
+    note: str | None = None
+    alert: bool | None = None
+
+
+class ScheduleRead(ScheduleBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    program_id: int
+
+
+class SupportProgramBase(BaseModel):
+    name: str
+    agency: str = ""
+    type: ProgramType
+    status: ProgramStatus = "관심"
+    eligibility: str = ""
+    is_eligible: EligibilityStatus = "확인필요"
+    selection_size: str = ""
+    initial_support: str = ""
+    max_support: str = ""
+    evaluation: str = ""
+    region_note: str = ""
+    apply_url: str = ""
+    fit_score: int = 3
+    fit_reason: str = ""
+    memo: str = ""
+
+
+class SupportProgramCreate(SupportProgramBase):
+    pass
+
+
+class SupportProgramUpdate(BaseModel):
+    name: str | None = None
+    agency: str | None = None
+    type: ProgramType | None = None
+    status: ProgramStatus | None = None
+    eligibility: str | None = None
+    is_eligible: EligibilityStatus | None = None
+    selection_size: str | None = None
+    initial_support: str | None = None
+    max_support: str | None = None
+    evaluation: str | None = None
+    region_note: str | None = None
+    apply_url: str | None = None
+    fit_score: int | None = None
+    fit_reason: str | None = None
+    memo: str | None = None
+
+
+class SupportProgramRead(SupportProgramBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    schedules: list[ScheduleRead] = []
+
+
+class EligibilityCheckUpdate(BaseModel):
+    checked: bool | None = None
+    note: str | None = None
+
+
+class EligibilityCheckRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    label: str
+    checked: bool
+    checked_at: datetime | None
+    note: str
+    order: int

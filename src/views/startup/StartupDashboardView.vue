@@ -40,6 +40,11 @@
         <strong>증빙 수집함</strong>
         <p>예창패용 근거 자료 모음</p>
       </RouterLink>
+      <RouterLink to="/startup/support-programs" class="menu-card">
+        <span class="menu-icon">📋</span>
+        <strong>정부지원사업</strong>
+        <p>예창패·모두의 창업 등 비교·일정 관리</p>
+      </RouterLink>
       <div class="menu-card disabled">
         <span class="menu-icon">📚</span>
         <strong>커리큘럼 운영</strong>
