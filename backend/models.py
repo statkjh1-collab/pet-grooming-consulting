@@ -1,7 +1,7 @@
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, Float, ForeignKey, Integer, String, Text, Boolean
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import Date, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, Boolean
+from sqlalchemy.orm import Mapped, deferred, mapped_column, relationship
 
 from database import Base
 
@@ -201,3 +201,22 @@ class EligibilityCheck(Base):
     checked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     note: Mapped[str] = mapped_column(Text, default="")
     order: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class Deliverable(Base):
+    """산출물 보관함 — 사업계획서·커리큘럼 등 완성 자료와 파일 원본."""
+
+    __tablename__ = "deliverables"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    category: Mapped[str] = mapped_column(String(20))
+    version: Mapped[str] = mapped_column(String(50), default="")
+    date: Mapped[date] = mapped_column(Date, default=date.today)
+    memo: Mapped[str] = mapped_column(Text, default="")
+    file_name: Mapped[str] = mapped_column(String(300), default="")
+    file_type: Mapped[str] = mapped_column(String(150), default="")
+    file_size: Mapped[int] = mapped_column(Integer, default=0)
+    # 목록 조회 때는 파일 본문을 읽지 않도록 지연 로딩
+    file_data: Mapped[bytes | None] = deferred(mapped_column(LargeBinary, nullable=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)

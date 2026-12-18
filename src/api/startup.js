@@ -159,3 +159,23 @@ export function updateEligibilityCheck(id, payload) {
     body: JSON.stringify(payload),
   })
 }
+
+export function fetchDeliverables(category) {
+  const qs = category ? `?category=${encodeURIComponent(category)}` : ''
+  return request(`/deliverables${qs}`)
+}
+
+export function createDeliverable(payload) {
+  return request('/deliverables', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function deleteDeliverable(id) {
+  return request(`/deliverables/${id}`, { method: 'DELETE' })
+}
+
+export function deliverableFileUrl(id) {
+  return `${BASE}/deliverables/${id}/file`
+}

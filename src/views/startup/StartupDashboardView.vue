@@ -30,11 +30,11 @@
         <strong>상권·입지</strong>
         <p>매물 비교, 시세 이력, 주변 시설</p>
       </RouterLink>
-      <div class="menu-card disabled">
+      <RouterLink to="/startup/deliverables" class="menu-card">
         <span class="menu-icon">📁</span>
         <strong>산출물 보관함</strong>
-        <p>사업계획서·커리큘럼 등 자료 정리 (준비중)</p>
-      </div>
+        <p>사업계획서·커리큘럼 등 자료 정리</p>
+      </RouterLink>
       <RouterLink to="/startup/evidence" class="menu-card">
         <span class="menu-icon">🧾</span>
         <strong>증빙 수집함</strong>

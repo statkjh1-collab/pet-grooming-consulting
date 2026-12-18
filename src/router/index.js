@@ -19,6 +19,7 @@ const router = createRouter({
     { path: '/startup/properties/:id', component: () => import('../views/startup/PropertyFormView.vue') },
     { path: '/startup/market', component: () => import('../views/startup/MarketAnalysisView.vue') },
     { path: '/startup/evidence', component: () => import('../views/startup/EvidenceView.vue') },
+    { path: '/startup/deliverables', component: () => import('../views/startup/DeliverablesView.vue') },
     { path: '/startup/support-programs', component: () => import('../views/startup/SupportProgramCompareView.vue') },
     { path: '/startup/support-programs/:id', component: () => import('../views/startup/SupportProgramDetailView.vue') },
   ],

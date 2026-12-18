@@ -352,3 +352,31 @@ class EligibilityCheckRead(BaseModel):
     checked_at: datetime | None
     note: str
     order: int
+
+
+DeliverableCategory = Literal["사업계획서", "발표자료", "커리큘럼", "기타"]
+
+
+class DeliverableBase(BaseModel):
+    title: str
+    category: DeliverableCategory
+    version: str = ""
+    date: _date
+    memo: str = ""
+
+
+class DeliverableCreate(DeliverableBase):
+    file_name: str = ""
+    file_type: str = ""
+    # 파일 원본을 base64로 전달 (multipart 의존성 없이 JSON으로 업로드)
+    file_base64: str | None = None
+
+
+class DeliverableRead(DeliverableBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    file_name: str
+    file_type: str
+    file_size: int
+    created_at: datetime
