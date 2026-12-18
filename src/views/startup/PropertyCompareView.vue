@@ -12,7 +12,7 @@
     </div>
 
     <div class="reminder">
-      📌 지금은 계약이 아니라 <strong>기록하는 단계</strong>입니다. 예창패 선정 후 계약하세요.
+      📌 지금은 계약이 아니라 <strong>기록하는 단계</strong>입니다. 지원사업 선정(협약) 후 계약하세요.
       임대차 계약을 하면 예비창업자 자격을 잃습니다.
     </div>
 
@@ -26,7 +26,7 @@
       <section v-if="store.summary" class="summary-card">
         <h2>상권 시세 기준선</h2>
         <p class="summary-note">
-          이 요약은 예창패 자금소요계획의 근거로 활용할 수 있습니다.
+          이 요약은 지원사업 자금소요계획의 근거로 활용할 수 있습니다.
         </p>
         <div v-if="store.summary.count > 0" class="summary-grid">
           <div class="summary-item">

@@ -3,7 +3,7 @@
     <div class="page-head">
       <div>
         <h1 class="page-title">📋 정부지원사업</h1>
-        <p class="page-desc">예창패·모두의 창업 등 후보 사업을 비교하고 일정을 놓치지 않습니다.</p>
+        <p class="page-desc">모두의 창업을 1순위로 준비하면서 후보 사업을 비교하고 일정을 놓치지 않습니다.</p>
       </div>
     </div>
 
@@ -16,11 +16,14 @@
     <div v-else-if="store.error" class="state-msg error">{{ store.error }}</div>
 
     <template v-else>
-      <section v-if="nextDeadline" class="dday-widget">
-        <span class="dday-badge">D-{{ nextDeadline.days }}</span>
+      <section v-if="nextDeadline" class="dday-widget" :class="{ ongoing: nextDeadline.ongoing }">
+        <span class="dday-badge">{{ nextDeadline.days === 0 ? 'D-Day' : 'D-' + nextDeadline.days }}</span>
         <div class="dday-body">
           <strong>{{ nextDeadline.programName }}</strong>
-          <span>{{ nextDeadline.phase }} · {{ formatDate(nextDeadline.startDate) }} 시작</span>
+          <span v-if="nextDeadline.ongoing">
+            {{ nextDeadline.phase }} · 진행 중, {{ formatDate(nextDeadline.endDate) }} 마감
+          </span>
+          <span v-else>{{ nextDeadline.phase }} · {{ formatDate(nextDeadline.startDate) }} 시작</span>
           <span v-if="nextDeadline.isEstimated" class="tag estimated">추정</span>
         </div>
       </section>
@@ -56,7 +59,13 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="p in sortedPrograms" :key="p.id" class="row-link" @click="goDetail(p.id)">
+                <tr
+                  v-for="p in sortedPrograms"
+                  :key="p.id"
+                  class="row-link"
+                  :class="{ excluded: p.status === '제외' }"
+                  @click="goDetail(p.id)"
+                >
                   <td>
                     <strong>{{ p.name }}</strong>
                     <span class="tag status" :class="'status-' + p.status">{{ p.status }}</span>
@@ -121,7 +130,12 @@ const filteredPrograms = computed(() => {
 
 const sortedPrograms = computed(() => {
   const list = [...filteredPrograms.value]
-  list.sort((a, b) => (sortDir.value === 'desc' ? b.fit_score - a.fit_score : a.fit_score - b.fit_score))
+  list.sort((a, b) => {
+    // '제외' 상태는 정렬 방향과 상관없이 항상 맨 아래
+    const ex = (a.status === '제외') - (b.status === '제외')
+    if (ex !== 0) return ex
+    return sortDir.value === 'desc' ? b.fit_score - a.fit_score : a.fit_score - b.fit_score
+  })
   return list
 })
 
@@ -155,14 +169,28 @@ const nextDeadline = computed(() => {
     for (const s of p.schedules) {
       if (!s.alert) continue
       const start = new Date(s.start_date)
-      if (start < today) continue
-      if (!best || start < best.startDate) {
-        best = { startDate: start, programName: p.name, phase: s.phase, isEstimated: s.is_estimated }
+      const end = new Date(s.end_date)
+      start.setHours(0, 0, 0, 0)
+      end.setHours(0, 0, 0, 0)
+      if (end < today) continue
+      // 접수 기간 중이면 마감일을, 아직 시작 전이면 시작일을 기준으로 센다
+      const ongoing = start <= today
+      const target = ongoing ? end : start
+      if (!best || target < best.target) {
+        best = {
+          target,
+          startDate: start,
+          endDate: end,
+          ongoing,
+          programName: p.name,
+          phase: s.phase,
+          isEstimated: s.is_estimated,
+        }
       }
     }
   }
   if (!best) return null
-  const days = Math.ceil((best.startDate - today) / 86400000)
+  const days = Math.round((best.target - today) / 86400000)
   return { ...best, days }
 })
 </script>
@@ -206,6 +234,14 @@ const nextDeadline = computed(() => {
   border-radius: 14px;
   padding: 1.1rem 1.4rem;
   margin-bottom: 1.5rem;
+}
+
+.dday-widget.ongoing .dday-badge {
+  background: #dc2626;
+}
+
+tr.excluded td {
+  opacity: 0.5;
 }
 
 .dday-badge {

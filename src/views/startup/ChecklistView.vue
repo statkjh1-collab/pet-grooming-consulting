@@ -1,7 +1,7 @@
 <template>
   <main class="page">
     <h1 class="page-title">✅ 실행 체크리스트</h1>
-    <p class="page-desc">1단계·1.5단계 액션을 체크하며 예창패 증빙을 쌓아갑니다.</p>
+    <p class="page-desc">1단계·1.5단계 액션을 체크하며 지원사업 신청에 쓸 증빙을 쌓아갑니다.</p>
 
     <div v-if="store.loading" class="state-msg">불러오는 중...</div>
     <div v-else-if="store.error" class="state-msg error">

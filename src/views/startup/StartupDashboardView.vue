@@ -1,13 +1,13 @@
 <template>
   <main class="page">
     <h1 class="page-title">🚀 창업 관리 (Startup Tracker)</h1>
-    <p class="page-desc">예비창업패키지를 목표로 준비 과정을 한눈에 관리합니다.</p>
+    <p class="page-desc">모두의 창업 프로젝트를 1순위 목표로 준비 과정을 한눈에 관리합니다.</p>
 
     <section class="principles">
       <h2>이 1년의 3원칙</h2>
       <ol>
         <li>
-          <strong>사업자등록 아직 X</strong> — 예비창업자 자격을 지켜야 예창패 지원 가능. 등록은 선정 후에.
+          <strong>사업자등록 아직 X</strong> — 예비창업자 자격을 지켜야 지원사업 신청 가능. 등록은 선정(협약) 후에.
         </li>
         <li>
           <strong>프리랜서 수입 유지</strong> — 안전판이 있을 때가 실험하기 가장 좋은 때. 전업 전환 서두르지 않기.
@@ -38,12 +38,12 @@
       <RouterLink to="/startup/evidence" class="menu-card">
         <span class="menu-icon">🧾</span>
         <strong>증빙 수집함</strong>
-        <p>예창패용 근거 자료 모음</p>
+        <p>지원사업 신청용 근거 자료 모음</p>
       </RouterLink>
       <RouterLink to="/startup/support-programs" class="menu-card">
         <span class="menu-icon">📋</span>
         <strong>정부지원사업</strong>
-        <p>예창패·모두의 창업 등 비교·일정 관리</p>
+        <p>모두의 창업 중심, 후보 사업 비교·일정 관리</p>
       </RouterLink>
       <div class="menu-card disabled">
         <span class="menu-icon">📚</span>

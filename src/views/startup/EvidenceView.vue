@@ -3,7 +3,7 @@
     <div class="page-head">
       <div>
         <h1 class="page-title">🧾 증빙 수집함</h1>
-        <p class="page-desc">예창패 사업계획서에 넣을 근거를 유형별로 모읍니다.</p>
+        <p class="page-desc">지원사업 신청서·사업계획서에 넣을 근거를 유형별로 모읍니다.</p>
       </div>
       <button class="btn-primary" @click="formOpen = !formOpen">{{ formOpen ? '닫기' : '+ 증빙 추가' }}</button>
     </div>

@@ -62,7 +62,15 @@
               <div class="timeline-head">
                 <strong>{{ s.phase }}</strong>
                 <span v-if="s.is_estimated" class="tag estimated">추정</span>
-                <span v-if="s.alert" class="tag alert-tag">🔔 알림</span>
+                <button
+                  type="button"
+                  class="tag alert-toggle"
+                  :class="s.alert ? 'alert-tag' : 'alert-off'"
+                  :title="s.alert ? 'D-Day 알림 끄기' : 'D-Day 알림 켜기'"
+                  @click="onToggleAlert(s)"
+                >
+                  {{ s.alert ? '🔔 알림' : '🔕 알림 꺼짐' }}
+                </button>
               </div>
               <p class="timeline-date">{{ formatDate(s.start_date) }} ~ {{ formatDate(s.end_date) }}</p>
               <p v-if="s.note" class="timeline-note">{{ s.note }}</p>
@@ -86,6 +94,37 @@
           <input v-model="scheduleForm.note" type="text" placeholder="메모" />
           <button type="submit" class="btn-secondary">일정 추가</button>
         </form>
+      </section>
+
+      <section class="section summary">
+        <h2>🧭 판단 요약</h2>
+        <ul class="summary-list">
+          <li>
+            <strong>1순위: 모두의 창업, 일반/기술트랙</strong> — 예창패가 예산 80% 삭감·선발 축소로 줄어드는 흐름이라
+            모두의 창업에 집중한다. '애견매장용 AI 운영 플랫폼'으로 신청하고, 대표 명의로 낸다. 핵심이 AI 운영
+            모델이라 기술트랙에 맞고 후속 사업화 자금도 로컬보다 크다.
+          </li>
+          <li>
+            <strong>기회는 1년에 두 번일 가능성</strong> — 2026년은 1차(3/26~5/15)·2차(8/20~)로 열렸고, 1차 탈락자는
+            다음 회차에 가점을 받았다. 2027년 공고가 나오면 일정·업력 기준부터 확인한다.
+          </li>
+          <li>
+            <strong>오디션 무기</strong> — 직접 매장을 운영하며 검증하는 구조와 오픈 전에 기록한 운영 기준선 데이터.
+            지역 오디션은 공개 IR이라 대표가 직접 발표할 피치를 준비한다.
+          </li>
+          <li>
+            <strong>사업자등록 타이밍</strong> — 신청 시점엔 예비창업자(사업자등록 없음) 상태를 유지하고, 일반/기술트랙
+            3라운드 진출 시 등록한다. 매장 계약·오픈(2027.10 목표)을 이 시점에 맞춘다.
+          </li>
+          <li>
+            <strong>참고: 예비창업패키지</strong> — 우선순위에서 내림(상태 '제외'). 지원사업 간 중복수혜 제한이 있을 수
+            있으니 하나를 고른다.
+          </li>
+        </ul>
+        <p class="summary-note">
+          ※ 모든 수치·일정은 2026년 기준이며 2027년 공고 시 변동 가능. 최종은 K-Startup·모두의창업 공식 공고문으로
+          확인.
+        </p>
       </section>
 
       <section class="section">
@@ -179,6 +218,11 @@ async function onSave() {
   }
 }
 
+async function onToggleAlert(schedule) {
+  const updated = await store.updateSchedule(schedule.id, { alert: !schedule.alert })
+  schedule.alert = updated.alert
+}
+
 async function onAddSchedule() {
   const created = await store.addSchedule(route.params.id, scheduleForm)
   program.value.schedules.push(created)
@@ -193,6 +237,35 @@ async function onAddSchedule() {
 </script>
 
 <style scoped>
+.alert-toggle {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tag.alert-off {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+.summary-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.summary-list li + li {
+  margin-top: 0.5rem;
+}
+
+.summary-note {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
 .back-link {
   display: inline-block;
   color: #6b7280;
